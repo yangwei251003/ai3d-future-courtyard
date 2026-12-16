@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { Component, type ReactNode, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Html, OrbitControls, useAnimations, useGLTF } from '@react-three/drei'
 import { SkeletonUtils } from 'three/examples/jsm/Addons.js'
@@ -78,8 +78,17 @@ function Scene({ clip, theme, night, reducedMotion, mobile }: { clip: ClipName; 
   )
 }
 
+class ModelBoundary extends Component<{ children: ReactNode; onFailure: () => void }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch() { this.props.onFailure() }
+  render() { return this.state.failed ? null : this.props.children }
+}
+
 export function App() {
   const forceFallback = new URLSearchParams(location.search).get('forceFallback') === '1'
+  const [failed, setFailed] = useState(false)
+  const isStatic = forceFallback || failed
   const [clip, setClip] = useState<ClipName>('Idle_loop')
   const [theme, setTheme] = useState<ThemeName>('cyan')
   const [night, setNight] = useState(false)
@@ -94,17 +103,19 @@ export function App() {
           <h1>低多边形未来庭院</h1>
           <p className="subtitle">同一份规范资产，两个实时运行端。</p>
         </div>
-        <div className="status"><span /> 运行资产已连接</div>
+        <div className="status" role="status"><span />{isStatic ? '静态预览' : '实时三维模式'}</div>
       </header>
       <section className="viewer" aria-label="三维庭院查看器">
-        {forceFallback ? (
+        {isStatic ? (
           <img className="fallback" src={`${import.meta.env.BASE_URL}future_courtyard_poster.png`} alt="未来庭院静态预览" />
         ) : (
+          <ModelBoundary onFailure={() => setFailed(true)}>
           <Canvas shadows={!mobile} dpr={mobile ? 1 : [1, 1.5]} camera={{ position: [15, 12, 17], fov: 42 }} gl={{ antialias: !mobile, powerPreference: 'high-performance' }}>
             <Scene clip={clip} theme={theme} night={night} reducedMotion={reducedMotion} mobile={mobile} />
           </Canvas>
+          </ModelBoundary>
         )}
-        <div className="controls" aria-label="查看器控制">
+        {!isStatic && <div className="controls" aria-label="查看器控制">
           <div className="control-group">
             <span>动画</span>
             <div className="button-row">
@@ -115,15 +126,12 @@ export function App() {
             <button onClick={() => setTheme(theme === 'cyan' ? 'orange' : 'cyan')}>配色：{theme === 'cyan' ? '青色' : '橙色'}</button>
             <button onClick={() => setNight(!night)}>{night ? '切换白昼' : '切换夜景'}</button>
           </div>
-        </div>
+        </div>}
       </section>
       <footer>
-        <span>鼠标拖动旋转 · 滚轮缩放</span>
+        <span>{isStatic ? (failed ? '三维资源加载失败，已显示静态海报。请刷新重试。' : '静态海报不支持动画、配色或旋转。') : '鼠标拖动旋转 · 滚轮缩放'}</span>
         <span>资产预算：≤3 MiB · ≤25k 三角面</span>
       </footer>
     </main>
   )
 }
-
-useGLTF.preload(`${import.meta.env.BASE_URL}future_courtyard_environment.glb`)
-useGLTF.preload(`${import.meta.env.BASE_URL}future_courtyard_character.glb`)
