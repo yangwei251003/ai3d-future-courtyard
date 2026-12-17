@@ -54,4 +54,17 @@ footer { align-items: center; color: #778394; font-size: 12px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .001ms !important; animation-duration: .001ms !important; }
 }
-
+.hero {flex-wrap:wrap}
+.compare {max-width:980px;width:100%;margin:auto;color:#c5d7e4;line-height:1.55}
+.compare h2 {color:white;margin:.35em 0}
+.compare p {margin:8px 0}
+.plates {position:relative;overflow:hidden;border-radius:16px;aspect-ratio:16/9;background:#17232f}
+.plates img,.plates input {position:absolute;inset:0;width:100%;height:100%;margin:0}
+.plates input {opacity:0;cursor:ew-resize;touch-action:pan-y}
+.plates:focus-within {outline:3px solid #6af5df}
+.plates i {position:absolute;top:0;bottom:0;width:3px;background:#56eadb;transform:translateX(-50%)}
+.plates i::after {content:'↔';position:absolute;top:48%;left:-18px;background:#56eadb;color:#132332;border-radius:50%;width:39px;line-height:39px;text-align:center}
+.modes {display:flex;justify-content:space-between;gap:5px;margin-top:14px}
+.modes button,.swap {color:#73f5dc;background:#142633;border:1px solid #467587;border-radius:12px;min-height:44px;padding:9px 13px;cursor:pointer}
+.compare summary {cursor:pointer;color:#78e6de}
+@media(max-width:640px){.hero{gap:10px;align-items:flex-start}.modes button{font-size:14px;padding:7px}}

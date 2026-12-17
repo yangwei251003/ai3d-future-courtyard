@@ -85,7 +85,33 @@ class ModelBoundary extends Component<{ children: ReactNode; onFailure: () => vo
   render() { return this.state.failed ? null : this.props.children }
 }
 
+import godot from './godot.png'
+import browser from './web.png'
+
+function Comparison() {
+  const [split, move] = useState(50)
+  return <section className="compare" id="compare" aria-label="同机位对照">
+    <p className="eyebrow">1280 × 720　/　垂直视角 42°</p>
+    <h2>同一座庭院，两套渲染器</h2>
+    <p>拖动分界线，先看喷泉和围墙是否对齐，再比较阴影与材质。两张图均为固定白昼视图。</p>
+    <div className="plates">
+      <img src={browser} alt="浏览器中的庭院" />
+      <img src={godot} alt="Godot 中的庭院" style={{clipPath:`inset(0 ${100-split}% 0 0)`}} />
+      <i style={{left:split+'%'}} />
+      <input type="range" aria-label="左侧 Godot 占比" value={split} onChange={e=>move(+e.target.value)} />
+    </div>
+    <div className="modes">
+      <button onClick={()=>move(100)}>只看 Godot</button>
+      <button onClick={()=>move(50)}>居中</button>
+      <button onClick={()=>move(0)}>只看浏览器</button>
+    </div>
+    <p>左 Godot {split}%　·　右 Web {100-split}%</p>
+    <details><summary>核对相机与差异</summary>机位 (15, 12, 17)，目标 (0, 1.2, 0)。两端共用环境和角色 GLB。Godot 沿用场景照明，网页采用青色配色和独立灯光，地板与亮度有可见差异。此处仅对照构图，无法证明材质逐像素相同。</details>
+  </section>
+}
+
 export function App() {
+  const [compare, toggle] = useState(location.hash === '#compare')
   const forceFallback = new URLSearchParams(location.search).get('forceFallback') === '1'
   const [failed, setFailed] = useState(false)
   const isStatic = forceFallback || failed
@@ -103,9 +129,13 @@ export function App() {
           <h1>低多边形未来庭院</h1>
           <p className="subtitle">同一份规范资产，两个实时运行端。</p>
         </div>
-        <div className="status" role="status"><span />{isStatic ? '静态预览' : '实时三维模式'}</div>
+        <button className="swap" onClick={()=>{
+          history.replaceState(null,'',location.pathname+location.search+(compare?'':'#compare'))
+          toggle(!compare)
+        }}>{compare ? '返回查看器' : '同机位对照'}</button>
+        <div className="status" role="status">{compare ? '双端静帧' : <><span />{isStatic ? '静态预览' : '实时三维模式'}</>}</div>
       </header>
-      <section className="viewer" aria-label="三维庭院查看器">
+      {compare ? <Comparison /> : <section className="viewer" aria-label="三维庭院查看器">
         {isStatic ? (
           <img className="fallback" src={`${import.meta.env.BASE_URL}future_courtyard_poster.png`} alt="未来庭院静态预览" />
         ) : (
@@ -127,9 +157,9 @@ export function App() {
             <button onClick={() => setNight(!night)}>{night ? '切换白昼' : '切换夜景'}</button>
           </div>
         </div>}
-      </section>
+      </section>}
       <footer>
-        <span>{isStatic ? (failed ? '三维资源加载失败，已显示静态海报。请刷新重试。' : '静态海报不支持动画、配色或旋转。') : '鼠标拖动旋转 · 滚轮缩放'}</span>
+        <span>{compare ? '拖动或使用方向键移动分界线' : isStatic ? (failed ? '三维资源加载失败，已显示静态海报。请刷新重试。' : '静态海报不支持动画、配色或旋转。') : '鼠标拖动旋转 · 滚轮缩放'}</span>
         <span>资产预算：≤3 MiB · ≤25k 三角面</span>
       </footer>
     </main>

@@ -73,3 +73,7 @@ docs/validation/          可随仓库读取的当前校验证据
 ## 来源与许可
 
 程序造型、自有代码和资产按[MIT](LICENSE)公开。模型来源、元数据清理及缓存排除见[PROVENANCE.md](PROVENANCE.md)；外部库与解码器保留[各自许可](THIRD_PARTY_NOTICES.md)。原MCP配置、账号资料和机器收据未公开；不能据此次局部验收删除原工程。
+
+## 同机位对照
+
+进入 #compare 可直接对照 Godot 4.7.2 与 Three.js 实际渲染静帧。game/tests/compare_view.gd 只设置测试相机和场景，使用引擎外部录帧功能截取 1280 × 720 画面。Web 帧取自默认青色、白昼、关闭角色动画的同尺寸画布。规范 GLB 不变，未重新生产资产。对照显示画面差异，不能证明逐像素相同。
