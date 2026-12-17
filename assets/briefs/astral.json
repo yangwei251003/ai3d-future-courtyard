@@ -1,0 +1,6 @@
+{
+  "edition": 2, "seed": 20261218, "metres": true, "basin": "water level -0.5",
+  "program": "celestial tide garden, continuous causeways and two roof gardens",
+  "spire": [0, -12], "rotunda": [0, 6], "pavilions": [-22,22],
+  "webBudget": {"triangles": 230000, "bytes": 9500000, "imageTextures": 0}
+}

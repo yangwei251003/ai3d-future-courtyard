@@ -8,7 +8,7 @@ for (const name of await readdir(output)) {
   if (name.endsWith('.import')) await unlink(path.join(output, name))
 }
 for (const name of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'licenses']) await cp(path.join(root, name), path.join(output, name), { recursive: true })
-for (const name of ['future_courtyard_environment.glb', 'future_courtyard_character.glb']) {
+for (const name of ['future_courtyard_environment.glb', 'future_courtyard_character.glb', 'astral.glb']) {
   const original = await readFile(path.join(root, 'assets/runtime', name))
   const published = await readFile(path.join(output, name))
   if (!original.equals(published)) throw new Error(`Web copy differs: ${name}`)

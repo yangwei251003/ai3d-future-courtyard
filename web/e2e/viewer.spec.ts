@@ -4,7 +4,7 @@ import path from 'node:path'
 test('viewer loads canonical assets and controls respond', async ({ page }, testInfo) => {
   const errors: string[] = []
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
-  await page.goto('./')
+  await page.goto('./?classic=1')
   await expect(page.getByRole('heading', { name: '低多边形未来庭院' })).toBeVisible()
   await expect(page.locator('canvas')).toBeVisible({ timeout: 20_000 })
   await expect(page.locator('.loading')).toBeHidden({ timeout: 20_000 })

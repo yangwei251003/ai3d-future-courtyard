@@ -77,3 +77,12 @@ docs/validation/          可随仓库读取的当前校验证据
 ## 同机位对照
 
 进入 #compare 可直接对照 Godot 4.7.2 与 Three.js 实际渲染静帧。game/tests/compare_view.gd 只设置测试相机和场景，使用引擎外部录帧功能截取 1280 × 720 画面。Web 帧取自默认青色、白昼、关闭角色动画的同尺寸画布。规范 GLB 不变，未重新生产资产。对照显示画面差异，不能证明逐像素相同。
+
+## 星潮庭院 · 第二版
+
+网站默认进入 3D 水庭。两座花阁与中央星核构成一个短探索任务。拖动视角或用方向键转向，WASD 移动，Shift 加速，E 点灯、唤醒或复位星环，H 切换界面。手机用左下摇杆与右手拖动。云端支持环绕，长桥返回起点。机关进度仅在本次访问保留。
+
+- 游戏式移动限于桥面与平台，采用平面简化碰撞。实时镜面、星轨、日夜和星灯是 Web 效果。
+- `?still=1` 打开静态实景。`?classic=1` 打开初代，`?forceFallback=1#compare` 查看初代 Godot 与 Web 同机位证据。Godot 默认场景和原检查点继续保留。
+- `blender/scripts/astral.py` 从初代导出检查点进入独立后台生成流程，读取 `assets/briefs/astral.json`。产出编号场景和候选文件到 `build/candidates`。网页通过 Vite 直接使用 `assets/runtime/astral.glb`。运行 `npm --prefix web run build`、`node tools/package-site.mjs`、`npm --prefix web run test:e2e`。
+- 新环境使用独立预算和哈希，不继承初代的全流程认证。

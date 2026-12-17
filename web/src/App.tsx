@@ -126,7 +126,7 @@ export function App() {
       <header className="hero">
         <div>
           <p className="eyebrow">CODEX → BLENDER → GLB → GODOT / WEB</p>
-          <h1>低多边形未来庭院</h1>
+          <h1>低多边形未来庭院</h1><a href="./">进入星潮庭院</a>
           <p className="subtitle">同一份规范资产，两个实时运行端。</p>
         </div>
         <button className="swap" onClick={()=>{
