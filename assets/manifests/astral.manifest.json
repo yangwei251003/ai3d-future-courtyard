@@ -1,0 +1,11 @@
+{
+  "edition": 2,
+  "source": "blender/scripts/astral.py",
+  "asset": "assets/runtime/astral.glb",
+  "sha256": "84b8bc7ba2f75ce3d0e83d39d242373368db688b54be34ed7f4f79c3fcdaac25",
+  "triangles": 167194,
+  "bytes": 6366728,
+  "materials": 25,
+  "imageTextures": 0,
+  "scope": "Web tour, independent of v1 gates"
+}

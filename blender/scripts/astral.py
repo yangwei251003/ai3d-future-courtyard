@@ -323,6 +323,7 @@ for name,(vs,fs) in parts.items():
     data.materials.append(material)
 out=root/'build/candidates'
 out.mkdir(parents=True,exist_ok=True)
+(out/'.gdignore').touch()
 number=1
 while (out/f'astral_v{number:03}.blend').exists():
     number+=1
